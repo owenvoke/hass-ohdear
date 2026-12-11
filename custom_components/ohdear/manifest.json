@@ -1,8 +1,10 @@
 {
   "domain": "ohdear",
   "name": "Oh Dear",
+  "categories": ["computers_network.monitoring"],
   "codeowners": ["@owenvoke"],
   "config_flow": true,
+  "connectivity": ["cloud"],
   "documentation": "https://github.com/owenvoke/hass-ohdear",
   "integration_type": "service",
   "iot_class": "cloud_polling",
