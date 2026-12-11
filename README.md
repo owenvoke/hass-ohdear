@@ -76,6 +76,10 @@ data:
   name: Deploy
 ```
 
+## Change log
+
+Please see [GitHub Releases][link-releases] for more information on what has changed recently.
+
 ## Security
 
 If you discover any security related issues, please email security@voke.dev instead of using the issue tracker.
