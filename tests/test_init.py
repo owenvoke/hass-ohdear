@@ -57,7 +57,7 @@ async def test_sensors(hass: HomeAssistant, mock_ohdear: MagicMock) -> None:
 async def test_auth_failure_starts_reauth(
     hass: HomeAssistant, mock_ohdear: MagicMock
 ) -> None:
-    mock_ohdear.sites.show.side_effect = UnauthorizedException("nope")
+    mock_ohdear.monitors.all.side_effect = UnauthorizedException("nope")
     entry = MockConfigEntry(
         domain=DOMAIN,
         version=2,

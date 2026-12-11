@@ -71,17 +71,269 @@
     }
   },
   "entity": {
+    "button": {
+      "run_uptime": {
+        "name": "Run uptime check"
+      },
+      "run_performance": {
+        "name": "Run performance check"
+      },
+      "run_broken_links": {
+        "name": "Run broken links check"
+      },
+      "run_mixed_content": {
+        "name": "Run mixed content check"
+      },
+      "run_certificate_health": {
+        "name": "Run certificate health check"
+      },
+      "run_certificate_transparency": {
+        "name": "Run certificate transparency check"
+      },
+      "run_dns": {
+        "name": "Run DNS check"
+      },
+      "run_dns_blocklist": {
+        "name": "Run DNS blocklist check"
+      },
+      "run_application_health": {
+        "name": "Run application health check"
+      },
+      "run_domain": {
+        "name": "Run domain check"
+      },
+      "run_cron": {
+        "name": "Run scheduled tasks check"
+      },
+      "run_lighthouse": {
+        "name": "Run lighthouse check"
+      },
+      "run_sitemap": {
+        "name": "Run sitemap check"
+      },
+      "run_ports": {
+        "name": "Run ports check"
+      },
+      "run_ai": {
+        "name": "Run AI check"
+      }
+    },
     "sensor": {
-      "uptime": { "name": "Uptime" },
-      "performance": { "name": "Performance" },
-      "broken_links": { "name": "Broken links" },
-      "mixed_content": { "name": "Mixed content" },
-      "certificate_health": { "name": "Certificate health" },
-      "certificate_transparency": { "name": "Certificate transparency" },
-      "dns": { "name": "DNS" },
-      "application_health": { "name": "Application health" },
-      "domain": { "name": "Domain" },
-      "cron": { "name": "Scheduled tasks" }
+      "status": {
+        "name": "Status",
+        "state": {
+          "succeeded": "Succeeded",
+          "warning": "Warning",
+          "failed": "Failed",
+          "pending": "Pending"
+        }
+      },
+      "uptime": {
+        "name": "Uptime",
+        "state": {
+          "succeeded": "Succeeded",
+          "warning": "Warning",
+          "failed": "Failed",
+          "pending": "Pending",
+          "errored-or-timed-out": "Errored or timed out"
+        }
+      },
+      "performance": {
+        "name": "Performance",
+        "state": {
+          "succeeded": "Succeeded",
+          "warning": "Warning",
+          "failed": "Failed",
+          "pending": "Pending",
+          "errored-or-timed-out": "Errored or timed out"
+        }
+      },
+      "broken_links": {
+        "name": "Broken links",
+        "state": {
+          "succeeded": "Succeeded",
+          "warning": "Warning",
+          "failed": "Failed",
+          "pending": "Pending",
+          "errored-or-timed-out": "Errored or timed out"
+        }
+      },
+      "mixed_content": {
+        "name": "Mixed content",
+        "state": {
+          "succeeded": "Succeeded",
+          "warning": "Warning",
+          "failed": "Failed",
+          "pending": "Pending",
+          "errored-or-timed-out": "Errored or timed out"
+        }
+      },
+      "certificate_health": {
+        "name": "Certificate health",
+        "state": {
+          "succeeded": "Succeeded",
+          "warning": "Warning",
+          "failed": "Failed",
+          "pending": "Pending",
+          "errored-or-timed-out": "Errored or timed out"
+        }
+      },
+      "certificate_transparency": {
+        "name": "Certificate transparency",
+        "state": {
+          "succeeded": "Succeeded",
+          "warning": "Warning",
+          "failed": "Failed",
+          "pending": "Pending",
+          "errored-or-timed-out": "Errored or timed out"
+        }
+      },
+      "dns": {
+        "name": "DNS",
+        "state": {
+          "succeeded": "Succeeded",
+          "warning": "Warning",
+          "failed": "Failed",
+          "pending": "Pending",
+          "errored-or-timed-out": "Errored or timed out"
+        }
+      },
+      "dns_blocklist": {
+        "name": "DNS blocklist",
+        "state": {
+          "succeeded": "Succeeded",
+          "warning": "Warning",
+          "failed": "Failed",
+          "pending": "Pending",
+          "errored-or-timed-out": "Errored or timed out"
+        }
+      },
+      "application_health": {
+        "name": "Application health",
+        "state": {
+          "succeeded": "Succeeded",
+          "warning": "Warning",
+          "failed": "Failed",
+          "pending": "Pending",
+          "errored-or-timed-out": "Errored or timed out"
+        }
+      },
+      "domain": {
+        "name": "Domain",
+        "state": {
+          "succeeded": "Succeeded",
+          "warning": "Warning",
+          "failed": "Failed",
+          "pending": "Pending",
+          "errored-or-timed-out": "Errored or timed out"
+        }
+      },
+      "cron": {
+        "name": "Scheduled tasks",
+        "state": {
+          "succeeded": "Succeeded",
+          "warning": "Warning",
+          "failed": "Failed",
+          "pending": "Pending",
+          "errored-or-timed-out": "Errored or timed out"
+        }
+      },
+      "lighthouse": {
+        "name": "Lighthouse",
+        "state": {
+          "succeeded": "Succeeded",
+          "warning": "Warning",
+          "failed": "Failed",
+          "pending": "Pending",
+          "errored-or-timed-out": "Errored or timed out"
+        }
+      },
+      "sitemap": {
+        "name": "Sitemap",
+        "state": {
+          "succeeded": "Succeeded",
+          "warning": "Warning",
+          "failed": "Failed",
+          "pending": "Pending",
+          "errored-or-timed-out": "Errored or timed out"
+        }
+      },
+      "ports": {
+        "name": "Ports",
+        "state": {
+          "succeeded": "Succeeded",
+          "warning": "Warning",
+          "failed": "Failed",
+          "pending": "Pending",
+          "errored-or-timed-out": "Errored or timed out"
+        }
+      },
+      "ai": {
+        "name": "AI",
+        "state": {
+          "succeeded": "Succeeded",
+          "warning": "Warning",
+          "failed": "Failed",
+          "pending": "Pending",
+          "errored-or-timed-out": "Errored or timed out"
+        }
+      },
+      "response_time": {
+        "name": "Response time"
+      },
+      "certificate_expiry": {
+        "name": "Certificate expiry"
+      },
+      "domain_expiry": {
+        "name": "Domain expiry"
+      },
+      "uptime_percentage": {
+        "name": "Uptime (30 days)"
+      }
+    },
+    "switch": {
+      "uptime_enabled": {
+        "name": "Uptime check"
+      },
+      "broken_links_enabled": {
+        "name": "Broken links check"
+      },
+      "mixed_content_enabled": {
+        "name": "Mixed content check"
+      },
+      "certificate_health_enabled": {
+        "name": "Certificate health check"
+      },
+      "certificate_transparency_enabled": {
+        "name": "Certificate transparency check"
+      },
+      "dns_enabled": {
+        "name": "DNS check"
+      },
+      "dns_blocklist_enabled": {
+        "name": "DNS blocklist check"
+      },
+      "application_health_enabled": {
+        "name": "Application health check"
+      },
+      "domain_enabled": {
+        "name": "Domain check"
+      },
+      "cron_enabled": {
+        "name": "Scheduled tasks check"
+      },
+      "lighthouse_enabled": {
+        "name": "Lighthouse check"
+      },
+      "sitemap_enabled": {
+        "name": "Sitemap check"
+      },
+      "ports_enabled": {
+        "name": "Ports check"
+      },
+      "ai_enabled": {
+        "name": "AI check"
+      }
     }
   },
   "exceptions": {
@@ -90,6 +342,61 @@
     },
     "update_failed": {
       "message": "Could not fetch data from Oh Dear: {error}"
+    },
+    "rate_limited": {
+      "message": "Oh Dear is rate limiting requests; retrying later."
+    },
+    "action_failed": {
+      "message": "Oh Dear could not complete the action: {error}"
+    },
+    "invalid_device": {
+      "message": "Device {device_id} is not an Oh Dear site."
+    },
+    "entry_not_loaded": {
+      "message": "The site's Oh Dear account isn't loaded."
+    }
+  },
+  "issues": {
+    "site_removed": {
+      "title": "Oh Dear site {site} no longer exists",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Remove {site}",
+            "description": "The site {site} can no longer be found in Oh Dear, so its entities are unavailable. Remove it from Home Assistant?\n\nIf it was moved to another team or account, add it again from that account."
+          }
+        }
+      }
+    }
+  },
+  "services": {
+    "start_maintenance": {
+      "name": "Start maintenance",
+      "description": "Starts a maintenance period for a site, pausing its notifications.",
+      "fields": {
+        "device_id": {
+          "name": "Site",
+          "description": "The Oh Dear site to put into maintenance."
+        },
+        "duration": {
+          "name": "Duration",
+          "description": "How long maintenance lasts. Oh Dear defaults to 1 hour."
+        },
+        "name": {
+          "name": "Name",
+          "description": "A name for the maintenance period."
+        }
+      }
+    },
+    "stop_maintenance": {
+      "name": "Stop maintenance",
+      "description": "Stops a site's current maintenance period.",
+      "fields": {
+        "device_id": {
+          "name": "Site",
+          "description": "The Oh Dear site to take out of maintenance."
+        }
+      }
     }
   }
 }

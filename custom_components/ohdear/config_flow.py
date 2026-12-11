@@ -96,7 +96,7 @@ def _site_options(sites: dict[str, str]) -> list[SelectOptionDict]:
 
 def _fetch_site_labels(client: OhDear) -> dict[str, str]:
     """Return the account's sites as {site id: label}."""
-    return {str(site["id"]): site["label"] for site in client.sites.all()["data"]}
+    return {str(monitor["id"]): monitor["label"] for monitor in client.monitors.all()}
 
 
 class OhDearConfigFlow(ConfigFlow, domain=DOMAIN):

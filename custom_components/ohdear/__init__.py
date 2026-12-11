@@ -12,26 +12,40 @@ from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.typing import ConfigType
 
+from ohdear import OhDear
+
 from .const import CONF_SITE_ID, DOMAIN, SUBENTRY_TYPE_SITE
-from .coordinator import OhDearConfigEntry, OhDearUpdateCoordinator
+from .coordinator import (
+    OhDearConfigEntry,
+    OhDearData,
+    OhDearDetailsCoordinator,
+    OhDearUpdateCoordinator,
+)
+from .services import async_setup_services
 
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
-PLATFORMS: list[Platform] = [Platform.SENSOR]
+PLATFORMS: list[Platform] = [Platform.BUTTON, Platform.SENSOR, Platform.SWITCH]
 
 
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     """Set up the Oh Dear integration."""
     await async_migrate_integration(hass)
+    async_setup_services(hass)
     return True
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: OhDearConfigEntry) -> bool:
     """Set up an Oh Dear account from a config entry."""
-    coordinator = OhDearUpdateCoordinator(hass, entry)
+    client = OhDear(api_token=entry.data[CONF_API_TOKEN])
+    coordinator = OhDearUpdateCoordinator(hass, entry, client)
     await coordinator.async_config_entry_first_refresh()
 
-    entry.runtime_data = coordinator
+    # Uses the sites the first refresh found, to fetch only what they check.
+    details = OhDearDetailsCoordinator(hass, entry, client, coordinator)
+    await details.async_config_entry_first_refresh()
+
+    entry.runtime_data = OhDearData(client, coordinator, details)
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
 

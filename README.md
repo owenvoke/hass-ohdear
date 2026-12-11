@@ -8,9 +8,14 @@
 An [Oh Dear](https://ohdear.app) sensor for Home Assistant
 
 Oh Dear monitors the health of your websites: uptime, SSL certificates, broken links, DNS, scheduled tasks and more.
-This integration adds a sensor for each of the following checks on a site, showing the result of its latest run: uptime,
-performance, broken links, mixed content, certificate health, certificate transparency, DNS, application health,
-domain and scheduled tasks.
+This integration adds each Oh Dear site you choose as a device, with:
+
+- A sensor for each of the site's checks, showing the result of its latest run (`succeeded`, `warning`, `failed`,
+  `pending` or `errored-or-timed-out`), plus a status sensor combining them
+- Response time, from the performance check
+- Certificate expiry and domain expiry, when the site has those checks
+- Uptime over the last 30 days
+- A switch for each check to enable or disable it, and a button to run it now (disabled by default)
 
 ## Install
 
@@ -47,9 +52,29 @@ This can be configured fully via the Integrations interface. Click the following
 You'll need an API token from Oh Dear, you can [generate one here](https://ohdear.app/user/api-tokens). After entering
 it, choose which of the account's sites to monitor. To add more sites later, use "Add site" on the integration's page.
 
-Each site appears as a device with a sensor for each of its checks, showing the result of the check's latest run.
+Each site appears as a device with the entities above. Entities for checks you add to a site in Oh Dear appear
+automatically. If a site is deleted in Oh Dear, a repair appears that removes it from Home Assistant.
 
-The "Scan interval" can also be configured, this defaults to polling the API every 5 minutes.
+The "Scan interval" can also be configured, this defaults to polling the API every 5 minutes. Certificate expiry,
+domain expiry and uptime are fetched hourly.
+
+### Actions
+
+| Action                     | Description                                                                                                  |
+|:---------------------------|:-------------------------------------------------------------------------------------------------------------|
+| `ohdear.start_maintenance` | Start a maintenance period for a site, with an optional `duration` (Oh Dear's default is 1 hour) and `name`. |
+| `ohdear.stop_maintenance`  | Stop a site's current maintenance period.                                                                    |
+
+For example, to pause notifications while deploying:
+
+```yaml
+action: ohdear.start_maintenance
+data:
+  device_id: 0123456789abcdef0123456789abcdef
+  duration:
+    minutes: 30
+  name: Deploy
+```
 
 ## Security
 

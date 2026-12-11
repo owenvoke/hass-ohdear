@@ -94,9 +94,9 @@ async def test_add_site_subentry(hass: HomeAssistant, mock_ohdear: MagicMock) ->
         (entry.entry_id, "site"), context={"source": config_entries.SOURCE_USER}
     )
     assert result["type"] is FlowResultType.FORM
-    # Alpha is already configured, so only Beta is offered.
+    # Alpha is already configured, so it isn't offered.
     options = result["data_schema"].schema[CONF_SITE_ID].config["options"]
-    assert [o["value"] for o in options] == ["2"]
+    assert [o["value"] for o in options] == ["2", "3"]
 
     result = await hass.config_entries.subentries.async_configure(
         result["flow_id"], {CONF_SITE_ID: "2"}
@@ -123,7 +123,7 @@ async def test_options_flow(hass: HomeAssistant, mock_ohdear: MagicMock) -> None
     assert result["type"] is FlowResultType.CREATE_ENTRY
     await hass.async_block_till_done()
     assert entry.options == {CONF_SCAN_INTERVAL: 10}
-    assert entry.runtime_data.update_interval.total_seconds() == 600
+    assert entry.runtime_data.coordinator.update_interval.total_seconds() == 600
 
 
 async def test_reauth(hass: HomeAssistant, mock_ohdear: MagicMock) -> None:

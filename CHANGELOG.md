@@ -7,12 +7,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com), and this 
 ## Unreleased
 
 ### Added
+- Sensors for the `lighthouse`, `sitemap`, `ports`, `dns_blocklist` and `ai` checks
+- A status sensor for each site, combining its checks' results
+- Response time, certificate expiry, domain expiry and 30-day uptime sensors
+- Switches to enable and disable checks, and buttons to run them (disabled by default)
+- `ohdear.start_maintenance` and `ohdear.stop_maintenance` actions
+- Entities for checks added to a site in Oh Dear appear without a reload
+- A repair that removes sites deleted in Oh Dear
+- Diagnostics
 - Monitor several sites from one Oh Dear account, each added as a site subentry
 - Choose sites from a list instead of entering their IDs
 - Re-authentication when the API token stops working
 - `summary` and `latest_run_ended_at` attributes on check sensors
 
 ### Changed
+- Check sensors are enums, with translated states
+- Fetch every site in one request per update, using `ohdear-sdk` 2.0.0
+- Back off when Oh Dear rate limits requests
 - Require Home Assistant 2026.9 or later
 - Existing entries are merged into one entry per API token, keeping entity IDs and history
 - Sensors are only created for checks the site has

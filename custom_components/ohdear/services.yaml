@@ -1,0 +1,21 @@
+start_maintenance:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: ohdear
+    duration:
+      selector:
+        duration:
+    name:
+      selector:
+        text:
+
+stop_maintenance:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: ohdear

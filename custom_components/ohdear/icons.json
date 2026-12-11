@@ -1,16 +1,165 @@
 {
   "entity": {
+    "button": {
+      "run_uptime": {
+        "default": "mdi:play-circle-outline"
+      },
+      "run_performance": {
+        "default": "mdi:play-circle-outline"
+      },
+      "run_broken_links": {
+        "default": "mdi:play-circle-outline"
+      },
+      "run_mixed_content": {
+        "default": "mdi:play-circle-outline"
+      },
+      "run_certificate_health": {
+        "default": "mdi:play-circle-outline"
+      },
+      "run_certificate_transparency": {
+        "default": "mdi:play-circle-outline"
+      },
+      "run_dns": {
+        "default": "mdi:play-circle-outline"
+      },
+      "run_dns_blocklist": {
+        "default": "mdi:play-circle-outline"
+      },
+      "run_application_health": {
+        "default": "mdi:play-circle-outline"
+      },
+      "run_domain": {
+        "default": "mdi:play-circle-outline"
+      },
+      "run_cron": {
+        "default": "mdi:play-circle-outline"
+      },
+      "run_lighthouse": {
+        "default": "mdi:play-circle-outline"
+      },
+      "run_sitemap": {
+        "default": "mdi:play-circle-outline"
+      },
+      "run_ports": {
+        "default": "mdi:play-circle-outline"
+      },
+      "run_ai": {
+        "default": "mdi:play-circle-outline"
+      }
+    },
     "sensor": {
-      "uptime": { "default": "mdi:arrow-up-bold-circle-outline" },
-      "performance": { "default": "mdi:speedometer" },
-      "broken_links": { "default": "mdi:link-variant-off" },
-      "mixed_content": { "default": "mdi:shield-alert-outline" },
-      "certificate_health": { "default": "mdi:certificate-outline" },
-      "certificate_transparency": { "default": "mdi:file-certificate-outline" },
-      "dns": { "default": "mdi:dns-outline" },
-      "application_health": { "default": "mdi:heart-pulse" },
-      "domain": { "default": "mdi:web" },
-      "cron": { "default": "mdi:calendar-clock" }
+      "status": {
+        "default": "mdi:list-status"
+      },
+      "uptime": {
+        "default": "mdi:arrow-up-bold-circle-outline"
+      },
+      "performance": {
+        "default": "mdi:speedometer"
+      },
+      "broken_links": {
+        "default": "mdi:link-variant-off"
+      },
+      "mixed_content": {
+        "default": "mdi:shield-alert-outline"
+      },
+      "certificate_health": {
+        "default": "mdi:certificate-outline"
+      },
+      "certificate_transparency": {
+        "default": "mdi:file-certificate-outline"
+      },
+      "dns": {
+        "default": "mdi:dns-outline"
+      },
+      "dns_blocklist": {
+        "default": "mdi:playlist-remove"
+      },
+      "application_health": {
+        "default": "mdi:heart-pulse"
+      },
+      "domain": {
+        "default": "mdi:web"
+      },
+      "cron": {
+        "default": "mdi:calendar-clock"
+      },
+      "lighthouse": {
+        "default": "mdi:lighthouse"
+      },
+      "sitemap": {
+        "default": "mdi:sitemap-outline"
+      },
+      "ports": {
+        "default": "mdi:lan-connect"
+      },
+      "ai": {
+        "default": "mdi:robot-outline"
+      },
+      "response_time": {
+        "default": "mdi:timer-outline"
+      },
+      "certificate_expiry": {
+        "default": "mdi:certificate-outline"
+      },
+      "domain_expiry": {
+        "default": "mdi:web-clock"
+      },
+      "uptime_percentage": {
+        "default": "mdi:percent-outline"
+      }
+    },
+    "switch": {
+      "uptime_enabled": {
+        "default": "mdi:arrow-up-bold-circle-outline"
+      },
+      "broken_links_enabled": {
+        "default": "mdi:link-variant-off"
+      },
+      "mixed_content_enabled": {
+        "default": "mdi:shield-alert-outline"
+      },
+      "certificate_health_enabled": {
+        "default": "mdi:certificate-outline"
+      },
+      "certificate_transparency_enabled": {
+        "default": "mdi:file-certificate-outline"
+      },
+      "dns_enabled": {
+        "default": "mdi:dns-outline"
+      },
+      "dns_blocklist_enabled": {
+        "default": "mdi:playlist-remove"
+      },
+      "application_health_enabled": {
+        "default": "mdi:heart-pulse"
+      },
+      "domain_enabled": {
+        "default": "mdi:web"
+      },
+      "cron_enabled": {
+        "default": "mdi:calendar-clock"
+      },
+      "lighthouse_enabled": {
+        "default": "mdi:lighthouse"
+      },
+      "sitemap_enabled": {
+        "default": "mdi:sitemap-outline"
+      },
+      "ports_enabled": {
+        "default": "mdi:lan-connect"
+      },
+      "ai_enabled": {
+        "default": "mdi:robot-outline"
+      }
+    }
+  },
+  "services": {
+    "start_maintenance": {
+      "service": "mdi:wrench-clock"
+    },
+    "stop_maintenance": {
+      "service": "mdi:wrench-check"
     }
   }
 }
