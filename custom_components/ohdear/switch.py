@@ -5,7 +5,6 @@ from __future__ import annotations
 from collections.abc import Iterable
 from typing import Any
 
-import requests
 from homeassistant.components.switch import SwitchEntity
 from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
@@ -79,10 +78,8 @@ class OhDearCheckSwitch(OhDearCheckEntity, SwitchEntity):
             return
         checks = self._client.checks
         try:
-            updated = await self.hass.async_add_executor_job(
-                checks.enable if enabled else checks.disable, check["id"]
-            )
-        except (OhDearException, requests.RequestException) as err:
+            updated = await (checks.enable if enabled else checks.disable)(check["id"])
+        except OhDearException as err:
             raise HomeAssistantError(
                 translation_domain=DOMAIN,
                 translation_key="action_failed",

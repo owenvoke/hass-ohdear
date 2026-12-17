@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from datetime import timedelta
 
-import requests
 import voluptuous as vol
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import ATTR_DEVICE_ID
@@ -67,16 +66,14 @@ async def _async_start_maintenance(call: ServiceCall) -> None:
     entry, site_id = _get_site(call.hass, call.data[ATTR_DEVICE_ID])
     duration: timedelta | None = call.data.get(ATTR_DURATION)
     try:
-        await call.hass.async_add_executor_job(
-            lambda: entry.runtime_data.client.monitors.start_maintenance(
-                site_id,
-                stop_maintenance_after_seconds=(
-                    int(duration.total_seconds()) if duration else None
-                ),
-                name=call.data.get(ATTR_NAME),
-            )
+        await entry.runtime_data.client.monitors.start_maintenance(
+            site_id,
+            stop_maintenance_after_seconds=(
+                int(duration.total_seconds()) if duration else None
+            ),
+            name=call.data.get(ATTR_NAME),
         )
-    except (OhDearException, requests.RequestException) as err:
+    except OhDearException as err:
         raise HomeAssistantError(
             translation_domain=DOMAIN,
             translation_key="action_failed",
@@ -87,10 +84,8 @@ async def _async_start_maintenance(call: ServiceCall) -> None:
 async def _async_stop_maintenance(call: ServiceCall) -> None:
     entry, site_id = _get_site(call.hass, call.data[ATTR_DEVICE_ID])
     try:
-        await call.hass.async_add_executor_job(
-            entry.runtime_data.client.monitors.stop_maintenance, site_id
-        )
-    except (OhDearException, requests.RequestException) as err:
+        await entry.runtime_data.client.monitors.stop_maintenance(site_id)
+    except OhDearException as err:
         raise HomeAssistantError(
             translation_domain=DOMAIN,
             translation_key="action_failed",

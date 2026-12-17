@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import copy
 from collections.abc import Generator
-from unittest.mock import MagicMock, patch
+from unittest.mock import AsyncMock, patch
 
 import pytest
 
@@ -68,9 +68,9 @@ def auto_enable_custom_integrations(enable_custom_integrations: None) -> None:
 
 
 @pytest.fixture
-def mock_ohdear() -> Generator[MagicMock]:
+def mock_ohdear() -> Generator[AsyncMock]:
     """Patch the Oh Dear client everywhere it is constructed."""
-    client = MagicMock()
+    client = AsyncMock()
     client.me.return_value = USER
     # Copies, as the integration updates checks in place.
     client.monitors.all.side_effect = lambda: copy.deepcopy(list(SITES.values()))
@@ -99,7 +99,6 @@ def mock_ohdear() -> Generator[MagicMock]:
     }
 
     with (
-        patch("custom_components.ohdear.config_flow.OhDear", return_value=client),
-        patch("custom_components.ohdear.OhDear", return_value=client),
+        patch("custom_components.ohdear.coordinator.OhDear", return_value=client),
     ):
         yield client

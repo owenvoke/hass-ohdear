@@ -6,7 +6,6 @@ import logging
 from collections.abc import Mapping
 from typing import Any
 
-import requests
 import voluptuous as vol
 from homeassistant.config_entries import (
     ConfigEntry,
@@ -42,7 +41,7 @@ from .const import (
     DOMAIN,
     SUBENTRY_TYPE_SITE,
 )
-from .coordinator import OhDearConfigEntry
+from .coordinator import OhDearConfigEntry, create_client
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -76,10 +75,10 @@ async def _async_get_user(
 ) -> UserInfo | None:
     """Validate an API token, returning its user or recording an error."""
     try:
-        return await hass.async_add_executor_job(OhDear(api_token=api_token).me)
+        return await create_client(hass, api_token).me()
     except UnauthorizedException:
         errors["base"] = "invalid_auth"
-    except OhDearException, requests.RequestException:
+    except OhDearException:
         errors["base"] = "cannot_connect"
     except Exception:
         _LOGGER.exception("Unexpected error validating the Oh Dear API token")
@@ -94,9 +93,10 @@ def _site_options(sites: dict[str, str]) -> list[SelectOptionDict]:
     ]
 
 
-def _fetch_site_labels(client: OhDear) -> dict[str, str]:
+async def _async_fetch_site_labels(client: OhDear) -> dict[str, str]:
     """Return the account's sites as {site id: label}."""
-    return {str(monitor["id"]): monitor["label"] for monitor in client.monitors.all()}
+    monitors = await client.monitors.all()
+    return {str(monitor["id"]): monitor["label"] for monitor in monitors}
 
 
 class OhDearConfigFlow(ConfigFlow, domain=DOMAIN):
@@ -156,10 +156,10 @@ class OhDearConfigFlow(ConfigFlow, domain=DOMAIN):
             )
 
         try:
-            self._sites = await self.hass.async_add_executor_job(
-                _fetch_site_labels, OhDear(api_token=self._api_token)
+            self._sites = await _async_fetch_site_labels(
+                create_client(self.hass, self._api_token)
             )
-        except OhDearException, requests.RequestException:
+        except OhDearException:
             return self.async_abort(reason="cannot_connect")
 
         return self.async_show_form(
@@ -271,10 +271,8 @@ class SiteSubentryFlow(ConfigSubentryFlow):
             )
 
         try:
-            sites = await self.hass.async_add_executor_job(
-                _fetch_site_labels, entry.runtime_data.client
-            )
-        except OhDearException, requests.RequestException:
+            sites = await _async_fetch_site_labels(entry.runtime_data.client)
+        except OhDearException:
             return self.async_abort(reason="cannot_connect")
 
         configured = {

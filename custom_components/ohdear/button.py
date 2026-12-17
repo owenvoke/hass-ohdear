@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from collections.abc import Iterable
 
-import requests
 from homeassistant.components.button import ButtonEntity
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
@@ -61,10 +60,8 @@ class OhDearRunCheckButton(OhDearCheckEntity, ButtonEntity):
         if (check := self._enabled_check) is None:
             return
         try:
-            updated = await self.hass.async_add_executor_job(
-                self._client.checks.request_run, check["id"]
-            )
-        except (OhDearException, requests.RequestException) as err:
+            updated = await self._client.checks.request_run(check["id"])
+        except OhDearException as err:
             raise HomeAssistantError(
                 translation_domain=DOMAIN,
                 translation_key="action_failed",

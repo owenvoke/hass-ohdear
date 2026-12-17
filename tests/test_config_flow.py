@@ -8,7 +8,7 @@ from homeassistant import config_entries
 from homeassistant.const import CONF_API_TOKEN, CONF_SCAN_INTERVAL
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
-from ohdear import UnauthorizedException
+from ohdear import OhDearException, UnauthorizedException
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.ohdear.const import CONF_SITE_ID, DOMAIN
@@ -59,9 +59,7 @@ async def test_user_flow_invalid_token(
 async def test_user_flow_network_error(
     hass: HomeAssistant, mock_ohdear: MagicMock
 ) -> None:
-    import requests
-
-    mock_ohdear.me.side_effect = requests.ConnectionError()
+    mock_ohdear.me.side_effect = OhDearException("Cannot connect to host")
     result = await hass.config_entries.flow.async_init(
         DOMAIN, context={"source": config_entries.SOURCE_USER}
     )

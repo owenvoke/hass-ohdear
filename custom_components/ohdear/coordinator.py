@@ -3,18 +3,17 @@
 from __future__ import annotations
 
 import logging
-from collections.abc import Callable
+from collections.abc import Awaitable
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from statistics import fmean
-from typing import Any
 
-import requests
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_SCAN_INTERVAL
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers import issue_registry as ir
+from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.util import dt as dt_util
 
@@ -59,6 +58,11 @@ class SiteDetails:
     uptime_percentage: float | None = None
 
 
+def create_client(hass: HomeAssistant, api_token: str) -> OhDear:
+    """Create an Oh Dear client that uses Home Assistant's shared session."""
+    return OhDear(api_token, session=async_get_clientsession(hass))
+
+
 def configured_site_ids(entry: ConfigEntry) -> dict[int, str]:
     """Return {site id: subentry id} for each site configured on an entry."""
     return {
@@ -101,11 +105,11 @@ class _OhDearCoordinator[T](DataUpdateCoordinator[T]):
         )
         self.client = client
 
-    async def _async_call(self, func: Callable[..., Any], *args: Any) -> Any:
-        """Run a blocking SDK call and map its errors to Home Assistant ones."""
+    async def _async_call[T](self, request: Awaitable[T]) -> T:
+        """Await SDK calls and map their errors to Home Assistant ones."""
         # The SDK times out each request after 10 seconds.
         try:
-            return await self.hass.async_add_executor_job(func, *args)
+            return await request
         except UnauthorizedException as err:
             raise ConfigEntryAuthFailed(
                 translation_domain=DOMAIN, translation_key="invalid_auth"
@@ -116,7 +120,7 @@ class _OhDearCoordinator[T](DataUpdateCoordinator[T]):
                 translation_key="rate_limited",
                 retry_after=err.retry_after,
             ) from err
-        except (OhDearException, requests.RequestException) as err:
+        except OhDearException as err:
             raise UpdateFailed(
                 translation_domain=DOMAIN,
                 translation_key="update_failed",
@@ -150,7 +154,7 @@ class OhDearUpdateCoordinator(_OhDearCoordinator[dict[int, Monitor]]):
         if self.config_entry.unique_id is not None:
             return
 
-        user = await self._async_call(self.client.me)
+        user = await self._async_call(self.client.me())
         unique_id = str(user["id"])
 
         # Two migrated tokens can belong to the same account; leave the second
@@ -186,7 +190,7 @@ class OhDearUpdateCoordinator(_OhDearCoordinator[dict[int, Monitor]]):
         if not site_ids:
             return {}
 
-        monitors = await self._async_call(self.client.monitors.all)
+        monitors = await self._async_call(self.client.monitors.all())
         found = {
             monitor["id"]: monitor for monitor in monitors if monitor["id"] in site_ids
         }
@@ -241,30 +245,34 @@ class OhDearDetailsCoordinator(_OhDearCoordinator[dict[int, SiteDetails]]):
             site_id: {check["type"] for check in monitor["checks"] if check["enabled"]}
             for site_id, monitor in (self.monitors.data or {}).items()
         }
-        return await self._async_call(self._fetch, enabled_checks)
+        return await self._async_call(self._async_fetch(enabled_checks))
 
-    def _fetch(self, enabled_checks: dict[int, set[str]]) -> dict[int, SiteDetails]:
+    async def _async_fetch(
+        self, enabled_checks: dict[int, set[str]]
+    ) -> dict[int, SiteDetails]:
         now = dt_util.utcnow()
         details: dict[int, SiteDetails] = {}
 
         for site_id, checks in enabled_checks.items():
             site = details[site_id] = SiteDetails()
             if "certificate_health" in checks and (
-                certificate := self._fetch_detail(
-                    site_id, self.client.certificate_health.show
+                certificate := await self._async_fetch_detail(
+                    site_id, self.client.certificate_health.show(site_id)
                 )
             ):
                 site.certificate_expires_at = parse_datetime(
                     certificate["certificate_details"].get("valid_until")
                 )
             if "domain" in checks and (
-                domain := self._fetch_detail(site_id, self.client.domains.show)
+                domain := await self._async_fetch_detail(
+                    site_id, self.client.domains.show(site_id)
+                )
             ):
                 site.domain_expires_at = parse_datetime(domain.get("expires_at"))
             if "uptime" in checks and (
-                records := self._fetch_detail(
+                records := await self._async_fetch_detail(
                     site_id,
-                    lambda site_id: self.client.monitors.uptime(
+                    self.client.monitors.uptime(
                         site_id, now - timedelta(days=UPTIME_DAYS), now, split="day"
                     ),
                 )
@@ -276,18 +284,18 @@ class OhDearDetailsCoordinator(_OhDearCoordinator[dict[int, SiteDetails]]):
         return details
 
     @staticmethod
-    def _fetch_detail(site_id: int, fetch: Callable[[int], Any]) -> Any:
+    async def _async_fetch_detail[T](site_id: int, request: Awaitable[T]) -> T | None:
         """Fetch one detail of a site, or return None if it can't be fetched.
 
         Only a rejected token or rate limiting fails the whole update.
         """
         try:
-            return fetch(site_id)
+            return await request
         except NotFoundException:
             # A check's result isn't there yet; its sensor goes unknown.
             _LOGGER.debug("A detail of site %s wasn't found", site_id)
         except UnauthorizedException, RateLimitException:
             raise
-        except (OhDearException, requests.RequestException) as err:
+        except OhDearException as err:
             _LOGGER.warning("Could not fetch a detail of site %s: %s", site_id, err)
         return None

@@ -13,7 +13,7 @@ lint = [
 ]
 test = [
     "pytest-homeassistant-custom-component==0.13.373",
-    "ohdear-sdk==2.0.0",
+    "ohdear-sdk==3.0.0",
 ]
 
 [tool.hatch.build.targets.wheel]

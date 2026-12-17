@@ -12,14 +12,13 @@ from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.typing import ConfigType
 
-from ohdear import OhDear
-
 from .const import CONF_SITE_ID, DOMAIN, SUBENTRY_TYPE_SITE
 from .coordinator import (
     OhDearConfigEntry,
     OhDearData,
     OhDearDetailsCoordinator,
     OhDearUpdateCoordinator,
+    create_client,
 )
 from .services import async_setup_services
 
@@ -37,7 +36,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
 
 async def async_setup_entry(hass: HomeAssistant, entry: OhDearConfigEntry) -> bool:
     """Set up an Oh Dear account from a config entry."""
-    client = OhDear(api_token=entry.data[CONF_API_TOKEN])
+    client = create_client(hass, entry.data[CONF_API_TOKEN])
     coordinator = OhDearUpdateCoordinator(hass, entry, client)
     await coordinator.async_config_entry_first_refresh()
 
