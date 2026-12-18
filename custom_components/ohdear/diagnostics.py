@@ -11,7 +11,7 @@ from homeassistant.core import HomeAssistant
 
 from .coordinator import OhDearConfigEntry
 
-TO_REDACT = {CONF_API_TOKEN, "ping_url", "settings"}
+TO_REDACT = {CONF_API_TOKEN, "ping_url", "settings", "title", "unique_id"}
 
 
 async def async_get_config_entry_diagnostics(

@@ -27,6 +27,7 @@ def _entry(*site_ids: int) -> MockConfigEntry:
     return MockConfigEntry(
         domain=DOMAIN,
         version=2,
+        title="Oh Dear (user@example.com)",
         unique_id="42",
         data={CONF_API_TOKEN: "secret-token"},
         subentries_data=[
@@ -148,6 +149,8 @@ async def test_diagnostics(
     diagnostics = await get_diagnostics_for_config_entry(hass, hass_client, entry)
 
     assert diagnostics["entry"]["data"] == {CONF_API_TOKEN: "**REDACTED**"}
+    assert diagnostics["entry"]["title"] == "**REDACTED**"
+    assert diagnostics["entry"]["unique_id"] == "**REDACTED**"
     assert diagnostics["monitors"]["1"]["label"] == SITES[1]["label"]
     assert diagnostics["details"]["1"]["uptime_percentage"] == 99.75
 
