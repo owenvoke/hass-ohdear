@@ -19,15 +19,15 @@ This integration adds each Oh Dear site you choose as a device, with:
 
 ## Install
 
-### Via HACS
+### Via the Home Assistant Marketplace
 
-1. Install the [Home Assistant Community Store (HACS)](https://hacs.xyz/docs/setup/download)
-2. Add Oh Dear as a custom repository. See [the HACS FAQs](https://hacs.xyz/docs/faq/custom_repositories) and
-   add `https://github.com/owenvoke/hass-ohdear`
-3. Select `integration` as the category
-4. You should now be able to install Oh Dear via HACS
-5. Once installation is complete, restart Home Assistant
-6. In the HA UI, go to `Configuration -> Integrations`, click `+` and search for `Oh Dear`
+[![Open this repository in the Marketplace of your Home Assistant instance.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=owenvoke&repository=hass-ohdear&category=integration)
+
+1. Click the button above, or open the Marketplace in Home Assistant and search for `Oh Dear`
+2. Install it, then restart Home Assistant
+3. In the HA UI, go to `Settings -> Devices & services`, click `Add integration` and search for `Oh Dear`
+
+On Home Assistant versions before 2026.11, [install HACS](https://hacs.xyz/docs/use/) first and search for `Oh Dear` there.
 
 ### Manual
 
@@ -36,7 +36,7 @@ This integration adds each Oh Dear site you choose as a device, with:
 3. Add the `ohdear` directory and its contents from this repository to the `custom_components` directory in your Home
    Assistant configuration directory
 4. Restart Home Assistant
-5. In the HA UI, go to `Configuration -> Integrations`, click `+` and search for `Oh Dear`
+5. In the HA UI, go to `Settings -> Devices & services`, click `Add integration` and search for `Oh Dear`
 
 ### Dependencies
 
